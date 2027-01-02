@@ -38342,6 +38342,101 @@ export const BattleMoveAnims: AnimTable = {
 			}, 'swing');
 		},
 	},
+	eeriespell: {
+		anim(scene, [attacker, defender]) {
+			let xf = [1, -1, 1, -1];
+			let yf = [1, -1, -1, 1];
+			let xf2 = [1, 0, -1, 0];
+			let yf2 = [0, 1, 0, -1];
+
+			for (let i = 0; i < 4; i++) {
+				scene.showEffect('purplewisp', {
+					x: attacker.x,
+					y: attacker.y,
+					z: attacker.z,
+					scale: 0.5,
+					opacity: 0.4,
+				}, {
+					x: attacker.x + 80 * xf[i],
+					z: attacker.z + 46 * yf[i],
+					opacity: 0.3,
+					time: 300,
+				}, 'linear', 'fade', { filter: 'hue-rotate(45deg)' });
+				scene.showEffect('purplewisp', {
+					x: attacker.x,
+					y: attacker.y,
+					z: attacker.z,
+					scale: 0.5,
+					opacity: 0.4,
+				}, {
+					x: attacker.x + 113 * xf2[i],
+					z: attacker.z + 65 * yf2[i],
+					opacity: 0.2,
+					time: 300,
+				}, 'linear', 'fade', { filter: 'hue-rotate(45deg)' });
+
+				scene.showEffect('purplewisp', {
+					x: defender.x + 80 * xf[i],
+					y: defender.y,
+					z: defender.z + 46 * yf[i],
+					scale: 0.5,
+					opacity: 0.4,
+					time: 600,
+				}, {
+					x: defender.x,
+					z: defender.z,
+					opacity: 0.3,
+					time: 900,
+				}, 'linear', 'fade', { filter: 'hue-rotate(45deg)' });
+				scene.showEffect('purplewisp', {
+					x: defender.x + 113 * xf2[i],
+					y: defender.y,
+					z: defender.z + 65 * yf2[i],
+					scale: 0.5,
+					opacity: 0.4,
+					time: 600,
+				}, {
+					x: defender.x,
+					z: defender.z,
+					opacity: 0.2,
+					time: 900,
+				}, 'linear', 'fade', { filter: 'hue-rotate(45deg)' });
+			}
+			scene.showEffect('shadowball', {
+				x: attacker.x,
+				y: attacker.y,
+				z: attacker.z,
+				scale: 0,
+				opacity: 0.4,
+				time: 0,
+			}, {
+				scale: 7,
+				opacity: 0,
+				time: 400,
+			}, 'linear', '', { filter: 'hue-rotate(45deg)' });
+			scene.showEffect('shadowball', {
+				x: attacker.x,
+				y: attacker.y,
+				z: attacker.z,
+				scale: 0,
+				opacity: 0.4,
+				time: 150,
+			}, {
+				scale: 7,
+				opacity: 0,
+				time: 600,
+			}, 'linear', '', { filter: 'hue-rotate(45deg)' });
+
+			defender.delay(650);
+			defender.anim({
+				z: defender.behind(10),
+				time: 200,
+			}, 'swing');
+			defender.anim({
+				time: 300,
+			}, 'swing');
+		},
+	},
 };
 
 // placeholder animations
@@ -38687,7 +38782,6 @@ BattleMoveAnims['steelroller'] = { anim: BattleMoveAnims['steamroller'].anim };
 BattleMoveAnims['shellsidearmphysical'] = { anim: BattleMoveAnims['poisonjab'].anim };
 BattleMoveAnims['shellsidearmspecial'] = { anim: BattleMoveAnims['sludgebomb'].anim };
 BattleMoveAnims['surgingstrikes'] = { anim: BattleMoveAnims['aquajet'].anim };
-BattleMoveAnims['eeriespell'] = { anim: BattleMoveAnims['psyshock'].anim };
 
 BattleMoveAnims['axekick'] = { anim: BattleMoveAnims['highjumpkick'].anim };
 BattleMoveAnims['bittermalice'] = { anim: BattleMoveAnims['spectralthief'].anim };
